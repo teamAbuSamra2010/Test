@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم التعلم المرح للأطفال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🎈 عالم التعلم المرح 🎈</h1>
+
+    <div class="controls">
+        <h3>اختر نبرة الصوت المتحدث:</h3>
+        <div class="voice-selector" id="voiceButtons">
+            <button class="active" onclick="setVoice('human', this)">🧑 صوت إنسان طبيعي</button>
+            <button onclick="setVoice('duck', this)">🦆 صوت بطة</button>
+            <button onclick="setVoice('gorilla', this)">🦍 صوت غوريلا</button>
+            <button onclick="setVoice('lion', this)">🦁 صوت أسد</button>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="active" onclick="showSection('ar-letters', this)">الحروف العربية (أ - ي)</button>
+        <button onclick="showSection('en-letters', this)">الحروف الإنجليزية (A - Z)</button>
+        <button onclick="showSection('ar-numbers', this)">الأرقام العربية (1 - 100)</button>
+        <button onclick="showSection('en-numbers', this)">الأرقام الإنجليزية (1 - 100)</button>
+        <button onclick="showSection('animals', this)">أصوات الحيوانات 🐾</button>
+    </div>
+
+    <div id="content" class="grid"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
