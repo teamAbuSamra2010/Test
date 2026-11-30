@@ -1,34 +1,230 @@
+<!-- لوحة التحكم في وضوح الصوت والموجات الصوتية -->
+<div class="audio-studio-panel">
+    <div class="visualizer-box" id="sound-wave">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <div class="audio-controls-grid">
+        <div class="control-item">
+            <label for="voice-select">🎙️ اختر نبرة الصوت الأوضح:</label>
+            <select id="voice-select" class="audio-select">
+                <option value="">الصوت التلقائي الافتراضي</option>
+            </select>
+        </div>
+
+        <div class="control-item">
+            <label for="voice-rate">🐢 سرعة النطق: <span id="rate-val">0.85</span></label>
+            <input type="range" id="voice-rate" min="0.5" max="1.3" step="0.05" value="0.85">
+        </div>
+
+        <div class="control-item">
+            <label for="voice-pitch">🎵 حدة الصوت: <span id="pitch-val">1.0</span></label>
+            <input type="range" id="voice-pitch" min="0.5" max="1.6" step="0.1" value="1.0">
+        </div>
+
+        <button type="button" id="test-audio-btn" class="btn small-btn">🔊 تجربة وضوح الصوت</button>
+    </div>
+</div>
+<!-- لوحة التحكم في وضوح الصوت والموجات الصوتية -->
+<div class="audio-studio-panel">
+    <div class="visualizer-box" id="sound-wave">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <div class="audio-controls-grid">
+        <div class="control-item">
+            <label for="voice-select">🎙️ اختر نبرة الصوت الأوضح:</label>
+            <select id="voice-select" class="audio-select">
+                <option value="">الصوت التلقائي الافتراضي</option>
+            </select>
+        </div>
+
+        <div class="control-item">
+            <label for="voice-rate">🐢 سرعة النطق: <span id="rate-val">0.85</span></label>
+            <input type="range" id="voice-rate" min="0.5" max="1.3" step="0.05" value="0.85">
+        </div>
+
+        <div class="control-item">
+            <label for="voice-pitch">🎵 حدة الصوت: <span id="pitch-val">1.0</span></label>
+            <input type="range" id="voice-pitch" min="0.5" max="1.6" step="0.1" value="1.0">
+        </div>
+
+        <button type="button" id="test-audio-btn" class="btn small-btn">🔊 تجربة وضوح الصوت</button>
+    </div>
+</div>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عالم التعلم المرح للأطفال</title>
+    <title>أكاديمية الأبطال الصغار للتعليم التفاعلي</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <h1>🎈 عالم التعلم المرح 🎈</h1>
+    <!-- شاشة تسجيل الدخول -->
+    <section id="login-screen" class="screen active">
+        <div class="login-card">
+            <div class="mascot-header">🦁 🦒 🦍 🐱</div>
+            <h1>أهلاً بك في عالم التعلم الممتع!</h1>
+            <p>سجل دخولك لبدء مغامرة المستويات والشهادات</p>
+            
+            <form id="email-login-form">
+                <input type="text" id="child-name" placeholder="اسم البطل الصغير" required>
+                <input type="email" id="user-email" placeholder="البريد الإلكتروني (اختياري)">
+                <button type="submit" class="btn primary-btn">🚀 دخول بالبريد الإلكتروني</button>
+            </form>
 
-    <div class="controls">
-        <h3>اختر نبرة الصوت المتحدث:</h3>
-        <div class="voice-selector" id="voiceButtons">
-            <button class="active" onclick="setVoice('human', this)">🧑 صوت إنسان طبيعي</button>
-            <button onclick="setVoice('duck', this)">🦆 صوت بطة</button>
-            <button onclick="setVoice('gorilla', this)">🦍 صوت غوريلا</button>
-            <button onclick="setVoice('lion', this)">🦁 صوت أسد</button>
+            <div class="divider">أو</div>
+
+            <button id="guest-login-btn" class="btn guest-btn">🎈 دخول كضيف سريع</button>
         </div>
-    </div>
+    </section>
 
-    <div class="tabs">
-        <button class="active" onclick="showSection('ar-letters', this)">الحروف العربية (أ - ي)</button>
-        <button onclick="showSection('en-letters', this)">الحروف الإنجليزية (A - Z)</button>
-        <button onclick="showSection('ar-numbers', this)">الأرقام العربية (1 - 100)</button>
-        <button onclick="showSection('en-numbers', this)">الأرقام الإنجليزية (1 - 100)</button>
-        <button onclick="showSection('animals', this)">أصوات الحيوانات 🐾</button>
-    </div>
+    <!-- الشاشة الرئيسية (اختر المدخل) -->
+    <section id="dashboard-screen" class="screen">
+        <header class="top-bar">
+            <div class="user-info">
+                <span id="welcome-msg">أهلاً يا بطل!</span>
+                <span class="stars-badge">⭐ <span id="star-count">0</span></span>
+            </div>
+            <div class="character-selector">
+                <span>اختر معلمك:</span>
+                <button class="char-btn active" data-char="lion">🦁 الأسد</button>
+                <button class="char-btn" data-char="giraffe">🦒 الزرافة</button>
+                <button class="char-btn" data-char="gorilla">🦍 الغوريلا</button>
+                <button class="char-btn" data-char="cat">🐱 القطة</button>
+            </div>
+            <button id="logout-btn" class="btn small-btn">خروج</button>
+        </header>
 
-    <div id="content" class="grid"></div>
+        <div class="mascot-stage">
+            <div id="mascot-avatar" class="mascot-avatar bounce">🦁</div>
+            <div class="speech-bubble">
+                <p id="mascot-speech">أهلاً بك! اختر مدخلاً لنبدأ رحلة المستويات والاختبارات!</p>
+                <button id="speak-again-btn" title="إعادة النطق">🔊</button>
+            </div>
+        </div>
+
+        <main class="portals-grid">
+            <div class="portal-card card-1" data-portal="ar-nums">
+                <div class="portal-icon">١ - ١٠٠</div>
+                <h2>أرقام عربي</h2>
+                <p>مستويات من 1 إلى 10 مع اختبارات وسشهادات</p>
+            </div>
+            <div class="portal-card card-2" data-portal="en-nums">
+                <div class="portal-icon">1 - 100</div>
+                <h2>أرقام إنجليزي</h2>
+                <p>English Numbers Levels & Exams</p>
+            </div>
+            <div class="portal-card card-3" data-portal="ar-letters">
+                <div class="portal-icon">أ ب ت</div>
+                <h2>حروف عربي</h2>
+                <p>حروف الهجاء بمستويات ممتعة</p>
+            </div>
+            <div class="portal-card card-4" data-portal="en-letters">
+                <div class="portal-icon">A B C</div>
+                <h2>حروف إنجليزي</h2>
+                <p>English Alphabet Levels</p>
+            </div>
+        </main>
+    </section>
+
+    <!-- شاشة اختيار المستوى -->
+    <section id="levels-screen" class="screen">
+        <header class="top-bar">
+            <button id="back-to-dash" class="btn back-btn">🏠 المداخل</button>
+            <h2 id="levels-portal-title">اختر المستوى</h2>
+        </header>
+        <div class="levels-container">
+            <div id="levels-grid" class="levels-grid"></div>
+        </div>
+    </section>
+
+    <!-- شاشة التعلم والتدريب -->
+    <section id="learning-screen" class="screen">
+        <header class="top-bar">
+            <button id="back-to-levels" class="btn back-btn">📂 المستويات</button>
+            <h2 id="level-title-header">المستوى</h2>
+            <div class="mode-switch">
+                <button id="learn-mode-btn" class="mode-btn active">📖 التعلم والتدريب</button>
+                <button id="start-exam-btn" class="mode-btn exam-tab-btn">🎯 اختبار المستوى</button>
+            </div>
+        </header>
+
+        <div class="learning-container">
+            <div class="interactive-dialogue-bar">
+                <div id="learning-mascot" class="mini-avatar">🦁</div>
+                <div class="dialogue-content">
+                    <p id="learning-feedback">اضغط على أي عنصر لسماع نطقه الواضح، ثم ردد وراه!</p>
+                    <div class="dialogue-actions">
+                        <button id="repeat-item-btn" class="btn small-btn">🔊 اسمع المعلم</button>
+                        <button id="mic-speak-btn" class="btn mic-btn">🎤 ردد ورائي بالميكروفون</button>
+                    </div>
+                    <p id="mic-result" class="mic-status">جاهز للاستماع إليك...</p>
+                </div>
+            </div>
+
+            <div id="cards-container" class="items-grid"></div>
+        </div>
+    </section>
+
+    <!-- شاشة الاختبارات الفاصلة (بين الأرقام: ما الذي في المنتصف؟) -->
+    <section id="exam-screen" class="screen">
+        <header class="top-bar">
+            <h2>🎯 اختبار المستوى (ما الرقم/الحرف الذي في المنتصف؟)</h2>
+            <span class="exam-progress">سؤال <span id="q-current">1</span> من 4</span>
+        </header>
+
+        <div class="quiz-box">
+            <div class="exam-mascot-row">
+                <span id="exam-mascot" class="mini-avatar">🦁</span>
+                <p id="exam-prompt-text">أدخل العنصر الواقع تماماً في المنتصف بين العنصرين التاليين:</p>
+            </div>
+
+            <div class="sequence-display">
+                <span id="exam-first" class="seq-box">5</span>
+                <span class="seq-arrow">⬅️</span>
+                <input type="text" id="exam-middle-input" class="seq-input" maxlength="4" placeholder="؟">
+                <span class="seq-arrow">⬅️</span>
+                <span id="exam-last" class="seq-box">7</span>
+            </div>
+
+            <div class="quiz-controls">
+                <button id="check-exam-btn" class="btn primary-btn">✅ تحقق من الإجابة</button>
+                <button id="mic-exam-btn" class="btn mic-btn">🎤 أجب بصوتك</button>
+            </div>
+            <p id="exam-feedback" class="exam-feedback-msg"></p>
+        </div>
+    </section>
+
+    <!-- شاشة الشهادة الفاخرة عند النجاح -->
+    <section id="certificate-screen" class="screen">
+        <div class="certificate-box">
+            <div class="cert-header">🏆 شهادة تقدير وتحفز 🏆</div>
+            <p>تمنح هذه الشهادة بكل فخر إلى البطل:</p>
+            <h1 id="cert-name" class="cert-hero-name">اسم البطل</h1>
+            <p id="cert-text">لاجتيازه بنجاح وتفوق مستوى إتقان الأرقام والحروف والحصول على التميز الكامل!</p>
+            <div class="cert-footer">
+                <span>أكاديمية الأبطال الصغار</span>
+                <span>⭐ نجوم التميز: <span id="cert-stars">0</span></span>
+            </div>
+            <button id="back-to-home-from-cert" class="btn primary-btn" style="margin-top: 25px;">🌟 العودة للرئيسية ومتابعة المغامرة</button>
+        </div>
+    </section>
 
     <script src="script.js"></script>
 </body>
